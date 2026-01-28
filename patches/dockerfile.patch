@@ -1,0 +1,53 @@
+# TensorRT Dockerfile Patch for Jetson Orin
+# File: docker/ubuntu-22.04-aarch64.Dockerfile
+# 
+# 적용 방법:
+#   cd TensorRT
+#   patch -p1 < dockerfile.patch
+# 
+# 또는 수동으로:
+#   1. 71-83줄 (TensorRT apt 설치) 주석처리
+#   2. 102줄 (NGC CLI) 주석처리
+
+--- a/docker/ubuntu-22.04-aarch64.Dockerfile
++++ b/docker/ubuntu-22.04-aarch64.Dockerfile
+@@ -68,17 +68,17 @@ RUN apt-get install -y --no-install-recommends \
+     ln -s /usr/bin/pip3 pip;
+ 
+ ## Install TensorRT. This will also pull in CUDNN
+-RUN ver="${CUDA_VERSION%.*}" &&\
+-    if [ "${ver%.*}" = "12" ] ; then \
+-    ver="12.9"; \
+-    fi &&\
+-    v="${TRT_VERSION}-1+cuda${ver}" &&\
+-    apt-key adv --fetch-keys https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/sbsa/3bf863cc.pub &&\
+-    apt-get update &&\
+-    sudo apt-get -y install libnvinfer10=${v} libnvonnxparsers10=${v}  libnvinfer-plugin10=${v} \
+-    libnvinfer-dev=${v} libnvonnxparsers-dev=${v} libnvinfer-plugin-dev=${v} \
+-    python3-libnvinfer=${v} libnvinfer-dispatch10=${v} libnvinfer-dispatch-dev=${v} libnvinfer-lean10=${v} \
+-    libnvinfer-lean-dev=${v} libnvinfer-vc-plugin10=${v} libnvinfer-vc-plugin-dev=${v} \
+-    libnvinfer-headers-dev=${v} libnvinfer-headers-plugin-dev=${v};
++#RUN ver="${CUDA_VERSION%.*}" &&\
++#    if [ "${ver%.*}" = "12" ] ; then \
++#    ver="12.9"; \
++#    fi &&\
++#    v="${TRT_VERSION}-1+cuda${ver}" &&\
++#    apt-key adv --fetch-keys https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/sbsa/3bf863cc.pub &&\
++#    apt-get update &&\
++#    sudo apt-get -y install libnvinfer10=${v} libnvonnxparsers10=${v}  libnvinfer-plugin10=${v} \
++#    libnvinfer-dev=${v} libnvonnxparsers-dev=${v} libnvinfer-plugin-dev=${v} \
++#    python3-libnvinfer=${v} libnvinfer-dispatch10=${v} libnvinfer-dispatch-dev=${v} libnvinfer-lean10=${v} \
++#    libnvinfer-lean-dev=${v} libnvinfer-vc-plugin10=${v} libnvinfer-vc-plugin-dev=${v} \
++#    libnvinfer-headers-dev=${v} libnvinfer-headers-plugin-dev=${v};
+ 
+ # Install Cmake
+ RUN cd /tmp && \
+@@ -99,7 +99,7 @@ RUN pip3 install jupyter jupyterlab
+ RUN pip3 install --upgrade numpy
+ 
+ # Download NGC client
+-RUN cd /usr/local/bin && wget https://ngc.nvidia.com/downloads/ngccli_arm64.zip && unzip ngccli_arm64.zip && chmod u+x ngc-cli/ngc && rm ngccli_arm64.zip ngc-cli.md5 && echo "no-apikey\nascii\n" | ngc-cli/ngc config set
++#RUN cd /usr/local/bin && wget https://ngc.nvidia.com/downloads/ngccli_arm64.zip && unzip ngccli_arm64.zip && chmod u+x ngc-cli/ngc && rm ngccli_arm64.zip ngc-cli.md5 && echo "no-apikey\nascii\n" | ngc-cli/ngc config set
+ 
+ # Set environment and working directory
+ ENV TRT_LIBPATH /usr/lib/aarch64-linux-gnu/

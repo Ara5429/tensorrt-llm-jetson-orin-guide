@@ -1,0 +1,26 @@
+# TensorRT Python build.sh Patch for Jetson Orin
+# File: python/build.sh
+#
+# 수정해야 할 부분 (3곳):
+
+# 1. Python 버전 (8 → 10)
+# Before:
+#   PYTHON_MINOR_VERSION=${PYTHON_MINOR_VERSION:-8}
+# After:
+#   PYTHON_MINOR_VERSION=${PYTHON_MINOR_VERSION:-10}
+
+# 2. 타겟 아키텍처 (x86_64 → aarch64)
+# Before:
+#   TARGET=${TARGET_ARCHITECTURE:-x86_64}
+# After:
+#   TARGET=${TARGET_ARCHITECTURE:-aarch64}
+
+# 3. EXT_PATH (선택사항 - 에러 시 수정)
+# Before:
+#   EXT_PATH=${EXT_PATH:-/tmp/external}
+# After:
+#   EXT_PATH=${EXT_PATH:-/workspace/TensorRT/parsers/onnx/third_party/onnx/third_party/}
+
+# sed 명령어로 자동 수정:
+# sed -i 's/PYTHON_MINOR_VERSION:-8/PYTHON_MINOR_VERSION:-10/' python/build.sh
+# sed -i 's/TARGET_ARCHITECTURE:-x86_64/TARGET_ARCHITECTURE:-aarch64/' python/build.sh

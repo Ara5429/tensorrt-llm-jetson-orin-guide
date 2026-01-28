@@ -1,0 +1,31 @@
+# TensorRT-LLM CMakeLists.txt NCCL Removal Patch for Jetson Orin
+# File: cpp/CMakeLists.txt
+#
+# Jetson doesn't support NCCL (multi-GPU communication).
+# This patch disables NCCL dependency while keeping ENABLE_MULTI_DEVICE option.
+#
+# 적용 방법 1 - sed 명령어 (권장):
+#   cd TensorRT-LLM
+#   sed -i 's/find_package(NCCL 2 REQUIRED)/##find_package(NCCL 2 REQUIRED)/' cpp/CMakeLists.txt
+#   sed -i 's/set(NCCL_LIB NCCL::nccl)/set(NCCL_LIB "")/' cpp/CMakeLists.txt
+#
+# 적용 방법 2 - patch 명령어:
+#   cd TensorRT-LLM
+#   patch -p1 < cmakelists_nccl.patch
+#
+# 적용 방법 3 - 스크립트 사용:
+#   ./scripts/patch_trtllm_nccl.sh /path/to/TensorRT-LLM
+
+--- a/cpp/CMakeLists.txt
++++ b/cpp/CMakeLists.txt
+@@ -164,8 +164,8 @@ find_library(RT_LIB rt)
+ 
+ if(ENABLE_MULTI_DEVICE)
+   # NCCL dependencies
+-  find_package(NCCL 2 REQUIRED)
+-  set(NCCL_LIB NCCL::nccl)
++  ##find_package(NCCL 2 REQUIRED)
++  set(NCCL_LIB "")
+ endif()
+ 
+ # TRT dependencies
